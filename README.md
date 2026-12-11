@@ -1,6 +1,6 @@
 # PS5 Artwork Converter
 
-A small Windows app that turns your own pictures and music into PS5 home-screen
+A small app for Windows and Linux that turns your own pictures and music into PS5 home-screen
 assets for homebrew titles.
 
 - **Images:** pick a file or paste a link, frame it, and get `icon0.png`,
@@ -10,10 +10,18 @@ assets for homebrew titles.
 
 The icon, background and looping music have been checked on a PS5.
 
+## Download
+
+Installers are on the [releases page](https://github.com/leandrop-dev/ps5-artwork-converter/releases):
+a Windows setup file and a Linux AppImage. The AppImage is experimental: it is
+built and started automatically, but has not been tried on a Linux desktop. Make
+it executable with `chmod +x` before running it.
+
 ## Build
 
-You need [Rust](https://rustup.rs), [Node.js](https://nodejs.org) and the
-WebView2 runtime (included in Windows 11).
+You need [Rust](https://rustup.rs) and [Node.js](https://nodejs.org). Windows
+also needs the WebView2 runtime (included in Windows 11); Linux needs the
+[Tauri system libraries](https://tauri.app/start/prerequisites/#linux).
 
 ```
 npm install
@@ -22,8 +30,8 @@ npm run tauri build    # installer, in target/release/bundle/nsis
 ```
 
 For SoundCloud, YouTube and similar links, also install
-[yt-dlp](https://github.com/yt-dlp/yt-dlp) (`winget install yt-dlp.yt-dlp`) and
-restart the app. Only download music you have the right to use.
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) (on Windows,
+`winget install yt-dlp.yt-dlp`) and restart the app. Only download music you have the right to use.
 
 ## Putting the files on the console
 

@@ -12,6 +12,11 @@ const AUDIO_EXTENSIONS: [&str; 7] = ["mp3", "flac", "wav", "m4a", "aac", "ogg", 
 const YTDLP_FORMATS: &str =
     "ba[ext=mp3]/ba[ext=m4a]/ba[acodec^=mp4a]/ba[ext=flac]/ba[ext=wav]/ba[acodec=vorbis]";
 
+#[cfg(windows)]
+const INSTALL_YTDLP: &str = "Install it with `winget install yt-dlp.yt-dlp`";
+#[cfg(not(windows))]
+const INSTALL_YTDLP: &str = "Install it with your package manager, or from github.com/yt-dlp/yt-dlp";
+
 pub fn is_url(source: &str) -> bool {
     source.starts_with("http://") || source.starts_with("https://")
 }
@@ -138,9 +143,10 @@ pub fn site_audio(url: &str, dir: &TempDir, progress: impl Fn(&str)) -> Result<P
     }
 
     let mut child = command.spawn().map_err(|e| match e.kind() {
-        std::io::ErrorKind::NotFound => "links to SoundCloud, YouTube and similar sites need yt-dlp. \
-             Install it with `winget install yt-dlp.yt-dlp`, then restart this app."
-            .to_string(),
+        std::io::ErrorKind::NotFound => format!(
+            "links to SoundCloud, YouTube and similar sites need yt-dlp. {INSTALL_YTDLP}, \
+             then restart this app."
+        ),
         _ => format!("could not start yt-dlp: {e}"),
     })?;
     // Drain stderr on its own thread so neither pipe can fill and stall.
