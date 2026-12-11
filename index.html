@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PS5 Artwork Converter</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>PS5 Artwork Converter</h1>
+      <nav>
+        <button data-tab="image" class="tab active">Images</button>
+        <button data-tab="audio" class="tab">Music</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tab-image">
+        <form class="loader" id="image-form">
+          <input id="image-url" type="text" placeholder="Paste an image address (https://…), or drop a file on the window" />
+          <button type="submit">Fetch</button>
+          <button type="button" id="image-browse">Browse…</button>
+          <label>Use for
+            <select id="image-target">
+              <option value="both">Icon and background</option>
+              <option value="icon">Icon only</option>
+              <option value="background">Background only</option>
+            </select>
+          </label>
+        </form>
+        <p class="status" id="image-status"></p>
+        <div class="editors">
+          <article class="editor" data-target="icon">
+            <h2>Icon <small>512 × 512</small></h2>
+            <canvas width="360" height="360"></canvas>
+            <div class="controls">
+              <label>Fit
+                <select class="fit">
+                  <option value="cover">Crop to fill</option>
+                  <option value="contain">Whole image, blurred edges</option>
+                  <option value="stretch">Stretch</option>
+                </select>
+              </label>
+              <label class="zoom-row">Zoom <input class="zoom" type="range" min="1" max="8" step="0.01" value="1" /></label>
+              <label>Behind transparency <input class="colour" type="color" value="#000000" /></label>
+              <label><input class="alpha" type="checkbox" /> Keep transparency</label>
+            </div>
+            <p class="note"></p>
+          </article>
+          <article class="editor" data-target="background">
+            <h2>Background <small>3840 × 2160</small></h2>
+            <canvas width="560" height="315"></canvas>
+            <div class="controls">
+              <label>Fit
+                <select class="fit">
+                  <option value="cover">Crop to fill</option>
+                  <option value="contain">Whole image, blurred edges</option>
+                  <option value="stretch">Stretch</option>
+                </select>
+              </label>
+              <label class="zoom-row">Zoom <input class="zoom" type="range" min="1" max="8" step="0.01" value="1" /></label>
+              <label>Behind transparency <input class="colour" type="color" value="#000000" /></label>
+            </div>
+            <p class="note"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-audio" hidden>
+        <form class="loader" id="audio-form">
+          <input id="audio-url" type="text" placeholder="Paste a SoundCloud, YouTube or audio file link, or drop a file on the window" />
+          <button type="submit">Fetch</button>
+          <button type="button" id="audio-browse">Browse…</button>
+        </form>
+        <p class="hint">Only download music you have the right to use. Site links need yt-dlp installed.</p>
+        <p class="status" id="audio-status"></p>
+        <div id="audio-editor" hidden>
+          <div id="wave-wrap">
+            <div id="waveform"></div>
+            <div id="playhead" hidden></div>
+          </div>
+          <p class="hint">Drag the highlighted block to choose the part that plays. Drag its edges to shorten it.</p>
+          <div class="controls">
+            <button type="button" id="play">▶ Preview loop</button>
+            <label>Start (s) <input id="start" type="number" min="0" step="0.1" /></label>
+            <label>Length (s) <input id="length" type="number" min="1" step="0.1" /></label>
+            <label>Quality <select id="kbps"></select></label>
+            <label>Fade in (ms) <input id="fade-in" type="number" min="0" max="5000" step="10" value="10" /></label>
+            <label>Fade out (ms) <input id="fade-out" type="number" min="0" max="5000" step="10" value="10" /></label>
+            <label><input id="normalise" type="checkbox" checked /> Match console loudness</label>
+          </div>
+          <div class="meter-row">
+            <meter id="size-meter" min="0" max="2097152"></meter>
+            <span id="size-text"></span>
+          </div>
+          <p class="note" id="levels"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="export-row">
+        <label><input id="use-icon" type="checkbox" disabled /> Icon</label>
+        <label><input id="use-background" type="checkbox" disabled /> Background</label>
+        <label><input id="use-audio" type="checkbox" disabled /> Music</label>
+        <button type="button" id="choose-dir">Output folder…</button>
+        <span id="dir-name" class="path">none chosen</span>
+        <button type="button" id="choose-param">param.json (optional)…</button>
+        <span id="param-name" class="path"></span>
+        <button type="button" id="export" class="primary" disabled>Convert</button>
+        <button type="button" id="open-dir" hidden>Open folder</button>
+      </div>
+      <p class="status" id="export-status"></p>
+      <p class="credit">
+        Uses at9codec, an independent clean-room AT9 codec implementation written by Slyfalco -
+        https://github.com/Slyfalco/at9codec
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

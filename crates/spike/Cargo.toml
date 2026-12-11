@@ -1,0 +1,9 @@
+[package]
+name = "ps5conv-spike"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.105"
+ps5conv-core = { version = "0.1.0", path = "../core" }
