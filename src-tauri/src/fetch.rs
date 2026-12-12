@@ -122,6 +122,17 @@ pub async fn direct_audio(url: &str, dir: &TempDir) -> Result<Option<PathBuf>, S
     Ok(Some(path))
 }
 
+/// Turn yt-dlp's last error into one the user can act on.
+fn explain(reason: &str) -> String {
+    if reason.to_ascii_lowercase().contains("drm") {
+        return format!(
+            "This track is DRM protected and cannot be downloaded. Use a copy from the artist or a \
+             store, then drop the file on the window.\n{reason}"
+        );
+    }
+    format!("yt-dlp failed: {reason}")
+}
+
 /// Download a track from a music or video site with the user's `yt-dlp`.
 pub fn site_audio(url: &str, dir: &TempDir, progress: impl Fn(&str)) -> Result<PathBuf, String> {
     let mut command = Command::new("yt-dlp");
@@ -169,7 +180,7 @@ pub fn site_audio(url: &str, dir: &TempDir, progress: impl Fn(&str)) -> Result<P
             .lines()
             .rfind(|l| l.starts_with("ERROR"))
             .unwrap_or("unknown error");
-        return Err(format!("yt-dlp failed: {reason}"));
+        return Err(explain(reason));
     }
     downloaded_file(&dir.0)
         .ok_or_else(|| "yt-dlp downloaded nothing; the track may be too large".to_string())
