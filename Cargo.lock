@@ -3408,7 +3408,7 @@ dependencies = [
 
 [[package]]
 name = "ps5-artwork-converter"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "image",
  "ps5conv-core",
@@ -3423,7 +3423,7 @@ dependencies = [
 
 [[package]]
 name = "ps5conv-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "at9codec",
  "ddsfile",
@@ -3438,7 +3438,7 @@ dependencies = [
 
 [[package]]
 name = "ps5conv-spike"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "ps5conv-core",
